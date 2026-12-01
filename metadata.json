@@ -1,0 +1,6 @@
+{
+  "name": "PDF Studio",
+  "description": "Fast, offline-first professional PDF reader, editor, organizer, forms & signature, conversion, and document security suite for small businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

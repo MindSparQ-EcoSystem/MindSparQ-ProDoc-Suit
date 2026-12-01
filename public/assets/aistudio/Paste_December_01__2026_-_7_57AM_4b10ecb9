@@ -1,0 +1,1993 @@
+# Professional PDF Reader &amp; Editor – Complete Feature Blueprint
+
+तपाईंले बनाउन खोजेको एप सामान्य PDF खोल्ने एप मात्र होइन। यो **Professional PDF Reader + Editor + Document Management Suite** हुनुपर्छ, जसले Windows, Linux, macOS र Android मा काम गर्छ।
+
+**Goal: Fast • Offline-first • Professional • Cross-platform • Secure**
+
+यसको लक्ष्य Adobe Acrobat जस्तो अत्यधिक भारी एप बनाउनु होइन, बरु छिटो खुल्ने, कम RAM खाने, पूर्ण offline मा काम गर्ने, राम्रो editing tools भएको र आधुनिक UI भएको PDF ecosystem बनाउनु हो।
+
+---
+
+# 1\. Application को Core Architecture
+
+
+
+**PDF Reader**
+
+Open, read, search, zoom, navigate, bookmark, review.
+
+---
+
+
+
+**PDF Editor**
+
+Edit text, images, annotations, layout elements and page content.
+
+---
+
+
+
+**PDF Organizer**
+
+Merge, split, reorder, extract, delete, rotate and rearrange pages.
+
+---
+
+
+
+**PDF Forms &amp; Signatures**
+
+Fill forms, sign, create signatures, support form fields.
+
+---
+
+
+
+**PDF Conversion &amp; Utilities**
+
+Convert, compress, OCR, export, protect and optimize documents.
+
+---
+
+# 2\. PDF Reader – Must-have Features
+
+यो एपको सबैभन्दा fast र stable हिस्सा PDF Reader हुनुपर्छ।
+
+## A. File opening &amp; document management
+
+- Open PDF from device.
+- Drag &amp; Drop PDF.
+- Open multiple PDF files.
+- Multi-tab PDF management.
+- Recent files list.
+- Pin/Favorite files.
+- Recent file history.
+- File browsing.
+- Open file from external application.
+- Default PDF opener integration.
+- Open PDF from URL (optional).
+- Open encrypted/password PDFs.
+- Recover previous session.
+- Reopen last opened documents.
+- Autosave reading position.
+- Restore last workspace.
+- Detect corrupted files and provide error handling.
+- Large file opening support.
+- Open 1000+ page documents efficiently.
+
+## B. Reading &amp; viewing modes
+
+| Feature | Description |
+|--------|--------|
+| Single Page | एक समयमा एउटा page |
+| Continuous Scroll | लगातार page scrolling |
+| Facing Pages | दुई page एकसाथ |
+| Book View | Book-style layout |
+| Full Screen | Fullscreen reading |
+| Presentation Mode | Page-based presentation |
+| Auto Fit | Window अनुसार fit |
+| Fit Width | Width अनुसार |
+| Fit Page | Full page fit |
+| Custom Zoom | 25%–800% or more |
+| Rotation | 90°, 180°, 270° |
+| Reading Mode | Distraction-free reading |
+| Night Mode | Dark reading |
+| Sepia Mode | Warm background |
+| Custom Background | User-controlled reading colors |
+
+## C. Navigation
+
+- First page.
+- Last page.
+- Next page.
+- Previous page.
+- Page number input.
+- Page navigation shortcuts.
+- Scroll navigation.
+- Page thumbnails.
+- Outline / Table of Contents.
+- Bookmark navigation.
+- History navigation.
+- Back and forward navigation.
+- Go to page.
+- Navigation history.
+- Keyboard navigation.
+- Mouse-wheel navigation.
+- Touch gestures on Android.
+
+## D. Search system
+
+**Search should feel instantaneous.**
+
+- Search text in PDF.
+- Case-sensitive search.
+- Whole-word search.
+- Search across current document.
+- Search across multiple opened documents (optional).
+- Search result highlighting.
+- Search result count.
+- Next/previous match.
+- Search sidebar.
+- Search within selected pages.
+- Regex search (advanced).
+- Search copied text.
+- Search OCR-generated text.
+- Search history.
+- Search result preview.
+
+## E. Selection &amp; clipboard
+
+- Select text.
+- Copy text.
+- Select paragraph.
+- Select all.
+- Copy with formatting (where possible).
+- Copy text with page number.
+- Text selection across pages.
+- Select text using touch.
+- Context menu.
+- Copy link.
+- Copy selected content.
+- Selection-based highlighting.
+
+---
+
+# 3\. Professional PDF Editing Features
+
+**PDF Editor ले केवल PDF माथि text राख्ने होइन, वास्तविक document editing workflow प्रदान गर्नुपर्छ।**
+
+## A. Text editing
+
+- Edit existing PDF text.
+- Add new text.
+- Insert text anywhere.
+- Edit text blocks.
+- Delete text.
+- Move text.
+- Resize text boxes.
+- Font size adjustment.
+- Font family selection.
+- Font weight.
+- Bold, italic, underline.
+- Font color.
+- Text alignment (left, center, right).
+- Line spacing.
+- Letter spacing.
+- Text rotation.
+- Text opacity.
+- Text background.
+- Text box border.
+- Paragraph formatting.
+- Text replacement.
+- Find &amp; Replace.
+- Multi-line text.
+- Text overflow detection.
+- Undo/Redo.
+- Text editing with embedded font support.
+- Font substitution warning.
+- Nepali Unicode text support.
+- English and multilingual text support.
+
+**Important\:** Existing PDF text editing is technically more complex than adding a text overlay. PDFs do not always store text as normal editable paragraphs. Your application should distinguish between editing existing text, overlaying new text and OCR-reconstructed content.
+
+## B. Image editing
+
+- Insert image.
+- Replace image.
+- Delete image.
+- Move image.
+- Resize image.
+- Crop image.
+- Rotate image.
+- Flip image.
+- Adjust opacity.
+- Image alignment.
+- Image positioning.
+- Lock/unlock aspect ratio.
+- Image layering.
+- Insert logo.
+- Copy/Paste image.
+- Drag-and-drop image.
+- Image compression.
+- Image extraction.
+- Export selected image.
+- Undo/Redo.
+
+Supported formats\:
+
+- PNG
+- JPG / JPEG
+- WebP
+- SVG (where supported)
+- BMP
+
+## C. Drawing &amp; shapes
+
+
+- Pen.
+- Pencil.
+- Freehand drawing.
+- Highlighter.
+- Underline.
+- Strike-through.
+- Squiggly underline.
+- Arrow.
+- Line.
+- Rectangle.
+- Rounded rectangle.
+- Circle.
+- Ellipse.
+- Polygon.
+- Text callout.
+- Sticky note.
+- Measurement tool (advanced).
+- Shape fill.
+- Shape border.
+- Border thickness.
+- Opacity.
+- Color picker.
+- Eraser.
+- Select &amp; move.
+- Resize.
+- Layer control.
+- Grouping.
+- Copy/Paste shapes.
+
+## D. Annotation system
+
+- Highlight text.
+- Underline text.
+- Strike-through.
+- Squiggly underline.
+- Sticky notes.
+- Comments.
+- Text annotations.
+- Freehand annotations.
+- Drawing annotations.
+- Callouts.
+- Stamps.
+- Annotation author.
+- Annotation timestamp.
+- Annotation color.
+- Annotation list.
+- Hide/show annotations.
+- Delete annotation.
+- Export annotations.
+- Reply to comments (advanced).
+- Annotation filtering.
+- Annotation summary.
+
+## E. Stamps
+
+Prebuilt stamps\:
+
+- Approved
+- Rejected
+- Draft
+- Confidential
+- Reviewed
+- Completed
+- Paid
+- Pending
+- Copy
+- Custom stamp
+
+Custom stamp functionality\:
+
+- Create custom stamp.
+- Import stamp image.
+- Insert stamp.
+- Resize stamp.
+- Rotate stamp.
+- Transparency.
+- Position stamp.
+- Save stamp presets.
+
+---
+
+# 4\. Page Management &amp; PDF Organizer
+
+यो feature ले एपलाई सामान्य reader भन्दा धेरै माथि लैजान्छ।
+
+
+
+## Page operations
+
+| Feature | Description |
+|--------|--------|
+| Insert Pages | अर्को PDF वा blank pages insert |
+| Delete Pages | Selected pages delete |
+| Reorder | Drag-and-drop page order |
+| Rotate | Individual or multiple pages rotate |
+| Duplicate | Duplicate selected pages |
+| Extract | Selected pages अलग PDF बनाउने |
+| Split | PDF split गर्ने |
+| Merge | Multiple PDFs merge गर्ने |
+| Replace Pages | Existing pages replace गर्ने |
+| Move Pages | अर्को document मा move |
+| Copy Pages | अर्को document मा copy |
+| Crop Pages | Crop page boundaries |
+| Resize Pages | Change page dimensions |
+| Rearrange | Page order change |
+| Reverse Order | Page sequence reverse |
+| Insert Blank Page | Blank page insert |
+| Insert Image Pages | Images into PDF pages |
+| Delete Blank Pages | Detect and delete blank pages (optional) |
+
+## Advanced page tools
+
+- Page numbering.
+- Bates numbering.
+- Header and footer.
+- Custom margins.
+- Page labels.
+- Page size conversion.
+- A4, A3, Letter, Legal, custom.
+- Portrait and landscape.
+- Page background.
+- Page color.
+- Page watermark.
+- Page borders.
+- Crop all pages.
+- Batch rotate.
+- Batch delete.
+- Batch extract.
+- Page selection using ranges.
+
+### Page range syntax
+
+Allow intuitive selection\:
+
+- `1-10`
+- `1,3,5,8`
+- `1-5,8,10-15`
+- Odd pages
+- Even pages
+- All pages
+- Selected pages
+
+---
+
+# 5\. PDF Forms – Fill &amp; Create
+
+## A. Form filling
+
+- Fill text fields.
+- Checkbox.
+- Radio button.
+- Dropdown.
+- List boxes.
+- Date fields.
+- Numeric fields.
+- Email fields.
+- Address fields.
+- Signature fields.
+- Multi-line text.
+- Tab navigation between fields.
+- Auto field detection.
+- Save filled form.
+- Reset fields.
+- Print completed form.
+- Export form data (advanced).
+- Form validation.
+
+## B. Form creation
+
+- Add text field.
+- Add checkbox.
+- Add radio buttons.
+- Add dropdown.
+- Add list box.
+- Add signature field.
+- Add date field.
+- Add required field.
+- Add field label.
+- Change field properties.
+- Field alignment.
+- Field size.
+- Field naming.
+- Field validation.
+- Field grouping.
+- Preview form.
+- Export form.
+
+---
+
+# 6\. Digital Signatures &amp; Security
+
+
+## Signature functionality
+
+- Draw signature.
+- Type signature.
+- Upload signature image.
+- Save reusable signature.
+- Insert signature.
+- Resize signature.
+- Move signature.
+- Date and time.
+- Signature appearance.
+- Initials.
+- Sign multiple pages.
+- Signature field support.
+
+## Advanced digital signature
+
+- Certificate-based signing.
+- PKI signatures.
+- Signature validation.
+- Certificate information.
+- Signer identity.
+- Signature timestamp.
+- Document integrity verification.
+- Detect document changes after signing.
+- Signature status.
+- Trust certificates.
+- Invalid signature warnings.
+
+**Do not confuse a drawn signature with a cryptographically verified digital signature.**
+
+## Security &amp; privacy
+
+- Password to open PDF.
+- Password to modify PDF.
+- Password to print PDF.
+- Password to copy content.
+- Encryption.
+- Remove password (when authorized).
+- Security permission inspection.
+- Secure document sharing.
+- Document privacy settings.
+- Local processing.
+- No automatic cloud uploads.
+- Clear temporary files.
+- Secure deletion options (best effort).
+- Protected document warnings.
+- Permission-aware editing.
+- Redaction.
+
+## Redaction
+
+**True redaction must permanently remove underlying content, not just place a black rectangle over it.**
+
+- Select text for redaction.
+- Redact regions.
+- Redact images.
+- Redact page areas.
+- Preview redactions.
+- Apply redaction permanently.
+- Remove hidden text.
+- Remove metadata.
+- Remove sensitive attachments.
+- Remove hidden layers where applicable.
+- Verify redaction.
+- Save sanitized PDF.
+
+---
+
+# 7\. PDF Conversion &amp; Export Tools
+
+## A. Export from PDF
+
+- PDF to Word (.docx)
+- PDF to Excel (.xlsx)
+- PDF to PowerPoint (.pptx)
+- PDF to TXT (.txt)
+- PDF to HTML
+- PDF to CSV (for table extraction)
+- PDF to image
+- PDF to Markdown (advanced)
+- PDF to EPUB (optional)
+
+Conversion quality varies by document. Preserve layout where possible and show conversion limitations rather than silently producing broken formatting.
+
+## B. Convert to PDF
+
+- Word to PDF.
+- Excel to PDF.
+- PowerPoint to PDF.
+- Images to PDF.
+- Text to PDF.
+- HTML to PDF.
+- Markdown to PDF.
+- Webpage to PDF.
+- Scan to PDF.
+- Print to PDF.
+
+## C. Image to PDF
+
+- JPG to PDF.
+- PNG to PDF.
+- WebP to PDF.
+- TIFF to PDF (where supported).
+- Multiple images to PDF.
+- Drag-and-drop images.
+- Reorder images.
+- Image size selection.
+- Page size.
+- Margins.
+- Orientation.
+- Compression.
+- Fit image to page.
+- One image per page.
+- Combine image files into a single PDF.
+
+---
+
+# 8\. OCR – Scanned PDF Recognition
+
+
+OCR (Optical Character Recognition) is one of the most valuable features of a professional PDF application.
+
+## OCR features
+
+- OCR scanned PDF.
+- OCR image.
+- OCR selected pages.
+- OCR entire document.
+- Detect text.
+- Generate searchable PDF.
+- Invisible text layer.
+- OCR text extraction.
+- OCR confidence indicator.
+- Language selection.
+- Batch OCR.
+- Search scanned documents.
+- Copy text from scanned PDF.
+- OCR correction workflow.
+- Deskew pages.
+- Detect orientation.
+- Detect text areas.
+- OCR output preview.
+
+## Language support
+
+- English.
+- Nepali.
+- Hindi.
+- Sanskrit (if OCR engine supports it).
+- Other OCR languages through downloadable language packs.
+
+**For Nepal: Nepali Devanagari OCR and Unicode text support should be a core feature, not an afterthought.**
+
+## OCR workflow
+
+1. Open scanned PDF.
+2. Detect whether the document contains selectable text.
+3. Ask the user to run OCR if needed.
+4. Select OCR languages.
+5. Choose page range.
+6. Start OCR.
+7. Show progress.
+8. Preview extracted text.
+9. Correct OCR errors where possible.
+10. Save searchable PDF.
+
+---
+
+# 9\. PDF Compression &amp; Optimization
+
+## Compression
+
+- Compress PDF.
+- Image compression.
+- JPEG quality selection.
+- Downsample images.
+- Reduce image resolution.
+- Remove unused objects.
+- Remove duplicate resources.
+- Optimize font resources.
+- Optimize page content.
+- Optimize metadata.
+- Fast web view (linearization, where supported).
+- Preserve document quality.
+
+## Compression presets
+
+| Preset | Purpose |
+|--------|--------|
+| **Low Compression** | Preserve quality |
+| Balanced | Normal use |
+| **High Compression** | Smaller file |
+| **Maximum Compression** | Minimize size, potentially lower quality |
+| Custom | Advanced settings |
+
+Show before and after file size.
+
+**Example\:**
+
+- Original: 25 MB
+- Optimized: 7 MB
+- Reduction: 72%
+
+These are illustrative values only, not a promised compression result.
+
+---
+
+# 10\. Advanced Document Tools
+
+## A. Watermark
+
+- Text watermark.
+- Image watermark.
+- Custom logo watermark.
+- Draft watermark.
+- Confidential watermark.
+- Copyright watermark.
+- Custom text.
+- Position.
+- Rotation.
+- Opacity.
+- Font size.
+- Font color.
+- Page selection.
+- First page / last page.
+- All pages.
+- Odd / even pages.
+
+## B. Header &amp; Footer
+
+- Header.
+- Footer.
+- Document title.
+- Date.
+- Custom text.
+- Page number.
+- Page number format.
+- Logo.
+- Position.
+- Font.
+- Margin.
+- Page selection.
+- Page numbering start value.
+
+## C. QR Code &amp; Barcode
+
+- Insert QR code.
+- Insert barcode.
+- URL QR.
+- Contact QR.
+- Text QR.
+- Custom QR content.
+- Size.
+- Color.
+- Position.
+- QR export.
+- QR image insertion.
+
+## D. Metadata editor
+
+- Title.
+- Author.
+- Subject.
+- Keywords.
+- Creator.
+- Producer.
+- Creation date.
+- Modification date.
+- Custom metadata.
+- Remove metadata.
+- Inspect document properties.
+
+## E. Attachments
+
+- Attach files to PDF.
+- View embedded attachments.
+- Extract attachments.
+- Delete attachments.
+- Save attachments.
+- Attachment list.
+- Attachment security warnings.
+
+## F. PDF comparison
+
+- Compare two PDFs.
+- Page-by-page comparison.
+- Text differences.
+- Visual differences.
+- Highlight changed regions.
+- Side-by-side view.
+- Overlay comparison.
+- Document version comparison.
+
+## G. Document inspection
+
+- Document properties.
+- PDF version.
+- Page count.
+- File size.
+- Page dimensions.
+- Font information.
+- Embedded images.
+- Embedded files.
+- Encryption status.
+- Digital signature status.
+- PDF structure inspection.
+
+---
+
+# 11\. AI-Powered PDF Assistant (Optional Advanced Module)
+
+AI should be optional. The core reader and editor must work without AI, internet or an account.
+
+
+
+## AI features
+
+- Summarize document.
+- Summarize selected pages.
+- Explain difficult paragraphs.
+- Ask questions about PDF.
+- Ask questions with page references.
+- Generate key points.
+- Generate chapter summaries.
+- Generate FAQs.
+- Generate quizzes.
+- Generate study notes.
+- Generate flashcards.
+- Extract important dates.
+- Extract action items.
+- Extract tables.
+- Extract key terms.
+- Explain in simple English.
+- Explain in Nepali.
+- Translate selected text.
+- Translate document.
+- Rewrite selected text.
+- Grammar correction.
+- Compare documents.
+- Create structured notes.
+- Generate meeting notes from documents.
+- Analyze academic papers.
+- Extract citations.
+- Explain charts and diagrams (where supported).
+
+## AI privacy architecture
+
+- AI disabled by default.
+- Local AI option.
+- Cloud AI option only with explicit consent.
+- Local document extraction.
+- Local OCR.
+- Document privacy notice.
+- AI conversation history.
+- Delete AI history.
+- AI response citations to page numbers.
+- No automatic document uploads.
+- Document-level AI permissions.
+
+## Example AI panel
+
+**Ask your PDF**
+
+Document: MBA Research Methodology.pdf
+
+What is the main research methodology used in this document?
+
+---
+
+AI response
+
+The study uses a quantitative research approach. The methodology includes structured data collection and statistical analysis.
+
+References: Pages 12–18
+
+Illustrative UI example.
+
+---
+
+# 12\. Professional User Interface &amp; UX
+
+
+## A. Desktop application layout
+
+PDF Studio File · Edit · View · Tools
+
+Sidebar
+
+Thumbnails
+
+Bookmarks
+
+Outline
+
+Search
+
+Document Workspace
+
+PDF DOCUMENT
+
+---
+
+Page content and editing canvas
+
+Annotations · Text · Images
+
+Bottom status bar · Page · Zoom · Save status
+
+Illustrative conceptual layout, not a screenshot of an existing application.
+
+## B. Main toolbar
+
+The toolbar should change according to context.
+
+### Reading toolbar
+
+- Open.
+- Save.
+- Search.
+- Zoom out.
+- Zoom in.
+- Page navigation.
+- Fit page.
+- Fit width.
+- Rotate.
+- Print.
+- Full screen.
+
+### Editing toolbar
+
+- Edit text.
+- Add text.
+- Insert image.
+- Highlight.
+- Underline.
+- Strike-through.
+- Draw.
+- Shapes.
+- Signature.
+- Stamp.
+- Redact.
+- Undo.
+- Redo.
+
+### Page toolbar
+
+- Insert.
+- Delete.
+- Rotate.
+- Reorder.
+- Extract.
+- Merge.
+- Split.
+- Crop.
+
+## C. Sidebar
+
+Sidebar tabs\:
+
+- Pages.
+- Bookmarks.
+- Outline.
+- Search.
+- Comments.
+- Attachments.
+- Properties.
+
+## D. Context menu
+
+Right-click should provide\:
+
+- Copy.
+- Select text.
+- Highlight.
+- Underline.
+- Add note.
+- Add bookmark.
+- Open link.
+- Edit selected object.
+- Delete selected object.
+- Rotate page.
+- Extract page.
+- Insert page.
+
+## E. Design requirements
+
+- Modern minimal UI.
+- Light theme.
+- Dark theme.
+- System theme.
+- Accent color.
+- Keyboard shortcuts.
+- Tooltips.
+- Accessible UI.
+- Scalable UI.
+- Responsive layouts.
+- Smooth animations without performance penalty.
+- High contrast mode.
+- Clear focus indicators.
+- Multi-window support on desktop.
+- Tab-based documents.
+- Resizable sidebars.
+- Command palette (advanced).
+- Undo/Redo history.
+- Toolbar customization.
+
+---
+
+# 13\. Android PDF Application
+
+Desktop and mobile should share a core document engine, but the interface should not simply shrink the desktop UI.
+
+
+
+## Mobile-specific features
+
+- Open PDF from Android storage.
+- Share-to-PDF-app.
+- Android document picker.
+- File URI support.
+- Download folder access.
+- Recent documents.
+- Favorites.
+- Offline reading.
+- Touch navigation.
+- Pinch-to-zoom.
+- Double-tap zoom.
+- Smooth scrolling.
+- Page swipe.
+- Floating toolbar.
+- Bottom toolbar.
+- Page navigation slider.
+- Quick search.
+- Text selection.
+- Copy text.
+- Highlight.
+- Underline.
+- Notes.
+- Drawing.
+- Signature.
+- Form filling.
+- Page thumbnails.
+- Page rotation.
+- PDF compression.
+- PDF merge.
+- PDF split.
+- Image-to-PDF.
+- PDF-to-image.
+- OCR.
+- Share PDF.
+- Print PDF.
+- Save PDF.
+- File management.
+- Android share integration.
+- Screen rotation support.
+- Adaptive layout for tablets.
+- Split-screen support where appropriate.
+- Accessibility support.
+- Android back-navigation handling.
+- Battery-efficient rendering.
+- Memory-efficient document handling.
+
+## Mobile workflow
+
+**Open PDF**
+
+Files, downloads, share intent or recent documents.
+
+---
+
+**Read**
+
+Fast scrolling, search, zoom, bookmarks and navigation.
+
+---
+
+**Annotate &amp; Edit**
+
+Highlight, note, draw, text, sign and edit.
+
+---
+
+**Save &amp; Share**
+
+Save, export, share, print or send to another application.
+
+---
+
+# 14\. Windows, Linux, macOS &amp; Android Architecture
+
+## Recommended technology stack
+
+**Recommended: Flutter for the unified application UI, combined with a suitable native or embedded PDF engine.**
+
+| Layer | Recommended technology | Purpose |
+|--------|--------|--------|
+| UI | Flutter | Windows, Linux, macOS, Android |
+| Core application | Dart | Shared app logic |
+| PDF rendering | PDFium or a suitable licensed/compatible engine | Document rendering |
+| PDF manipulation | Native libraries + engine integrations | Editing, page operations |
+| OCR | Tesseract | Offline OCR |
+| Image processing | Native/Flutter image libraries | Image tools |
+| Local database | SQLite | Preferences, history, bookmarks |
+| Metadata | SQLite + document metadata | Application records |
+| File system | Platform APIs | File access |
+| Desktop integration | Native platform plugins | Open, print, drag/drop |
+| Android integration | Native Android APIs | Storage, share, intents |
+| Cloud | Optional | Sync, backup, AI |
+| Testing | Unit, integration and platform tests | Reliability |
+
+**Important architecture decision\:** Flutter is suitable for the cross-platform UI, but it does not automatically provide complete professional PDF editing. The underlying PDF engine, licensing, rendering, editing capabilities, native integration and platform support must be evaluated separately before implementation.
+
+## Platform targets
+
+| Platform | Target |
+|--------|--------|
+| Windows | Windows 10+ (64-bit) |
+| Linux | Ubuntu/Debian and compatible Linux distributions |
+| macOS | Modern supported macOS versions |
+| Android | Android 8+ or a carefully selected minimum API level |
+
+These are proposed targets, not confirmed compatibility specifications. Final minimum versions should be set after dependency and engine evaluation.
+
+## Suggested project structure
+
+```
+PDFStudio/
+├── apps/
+│   ├── desktop/
+│   └── android/
+├── lib/
+│   ├── app/
+│   ├── core/
+│   │   ├── document_engine/
+│   │   ├── storage/
+│   │   ├── security/
+│   │   ├── performance/
+│   │   ├── shortcuts/
+│   │   └── settings/
+│   ├── features/
+│   │   ├── reader/
+│   │   ├── editor/
+│   │   ├── annotations/
+│   │   ├── pages/
+│   │   ├── search/
+│   │   ├── bookmarks/
+│   │   ├── forms/
+│   │   ├── signatures/
+│   │   ├── ocr/
+│   │   ├── conversion/
+│   │   ├── compression/
+│   │   ├── security/
+│   │   ├── comparison/
+│   │   └── ai_assistant/
+│   ├── models/
+│   ├── services/
+│   ├── widgets/
+│   └── localization/
+├── native/
+│   ├── windows/
+│   ├── linux/
+│   ├── macos/
+│   └── android/
+├── tests/
+├── docs/
+└── scripts/
+```
+
+
+
+---
+
+# 15\. Speed, Efficiency &amp; Performance (Critical)
+
+**Fast PDF reading must be the number one engineering priority.**
+
+## Performance requirements
+
+| Area | Engineering requirement |
+|--------|--------|
+| Launch | Fast startup without unnecessary initialization |
+| Rendering | Render visible pages first |
+| Scrolling | Smooth scrolling without blocking UI |
+| Memory | Release page caches when no longer needed |
+| Large files | Support progressive rendering |
+| Search | Background text indexing |
+| OCR | Background processing |
+| Editing | Non-blocking UI |
+| Autosave | Efficient, throttled saves |
+| Undo/Redo | Efficient operation history |
+| Compression | Background task |
+| Conversion | Background task |
+| Multi-document | Independent document state |
+| Crash recovery | Recover unsaved work where possible |
+| Battery | Avoid unnecessary background tasks |
+| Storage | Clean temporary files |
+| Cache | Configurable cache management |
+
+## Rendering strategy
+
+Implement\:
+
+- Progressive rendering.
+- Visible page prioritization.
+- Background page rendering.
+- Tile-based rendering for large pages.
+- Thumbnail caching.
+- Page cache management.
+- LRU cache policy.
+- Memory-aware cache size.
+- Resolution-aware rendering.
+- Cancellation of obsolete rendering tasks.
+- Avoid rendering every page simultaneously.
+- Reuse rendered tiles.
+- Render high resolution only when needed.
+- Background prefetch of adjacent pages.
+- Limit background page prefetch.
+- Adaptive performance on low-memory devices.
+
+## Performance principles
+
+- Never render all pages at once.
+- Never block the UI while OCR runs.
+- Never load entire large PDFs into memory unnecessarily.
+- Never perform expensive document operations on the UI thread.
+- Never force internet access for basic PDF operations.
+- Never discard unsaved editing work silently.
+
+## Suggested performance testing targets
+
+These are engineering goals for benchmarking, not guaranteed performance across hardware.
+
+| Benchmark | Target |
+|--------|--------|
+| App startup | Aim for under 2 seconds on capable devices |
+| Small PDF open | Aim for under 1 second |
+| First visible page | Aim for under 1 second on typical test documents |
+| Search | Aim for near-instant response on indexed documents |
+| Navigation | Aim for responsive page transitions |
+| Editing | No UI freeze |
+| OCR | Progress reporting and cancellable |
+| Memory | Adaptive to system RAM |
+| Large PDF | Progressive opening, not a full-document loading requirement |
+
+---
+
+# 16\. Keyboard Shortcuts
+
+## General
+
+| Shortcut | Action |
+|--------|--------|
+| Ctrl+O | Open PDF |
+| Ctrl+S | Save |
+| Ctrl+Shift+S | Save As |
+| Ctrl+W | Close document |
+| Ctrl+Tab | Next tab |
+| Ctrl+Shift+Tab | Previous tab |
+| Ctrl+P | Print |
+| Ctrl+F | Search |
+| Ctrl+Z | Undo |
+| Ctrl+Y | Redo |
+| Ctrl+C | Copy |
+| Ctrl+V | Paste |
+| Ctrl+A | Select all |
+| Esc | Cancel / exit active tool |
+| F11 | Fullscreen |
+
+## Reading
+
+| Shortcut | Action |
+|--------|--------|
+| Page Down | Next page |
+| Page Up | Previous page |
+| Home | First page |
+| End | Last page |
+| Ctrl+Home | First page |
+| Ctrl+End | Last page |
+| \+ | Zoom in |
+| \- | Zoom out |
+| Ctrl+0 | Fit page |
+| Ctrl+1 | Actual size |
+| Ctrl+2 | Fit width |
+
+## Editing
+
+| Shortcut | Action |
+|--------|--------|
+| H | Highlight |
+| U | Underline |
+| S | Strike-through |
+| T | Add text |
+| D | Draw |
+| R | Rectangle |
+| L | Line |
+| N | Note |
+| Delete | Delete selected object |
+| Ctrl+Shift+Z | Redo (if platform convention allows) |
+
+Shortcuts should be configurable, platform-aware and documented. Some shortcuts conflict with OS or application conventions; define and test the final mapping.
+
+---
+
+# 17\. Advanced Productivity Features
+
+These features can make your application stand out.
+
+## Workspace
+
+- Multiple document tabs.
+- Multi-window.
+- Split view.
+- Side-by-side PDFs.
+- Compare two documents.
+- Document tab pinning.
+- Restore workspace.
+- Save workspace.
+- Recent workspace.
+- Custom toolbars.
+
+## Productivity
+
+- Quick actions.
+- Command palette.
+- Custom keyboard shortcuts.
+- Favorites.
+- Custom tool presets.
+- Custom stamps.
+- Custom signatures.
+- Custom watermark presets.
+- Batch operations.
+- Batch conversion.
+- Batch compression.
+- Batch OCR.
+- Batch rename.
+- Batch page processing.
+- File queue.
+- Operation history.
+
+## Document management
+
+- Recent documents.
+- Favorites.
+- Collections.
+- Document tags.
+- Search by filename.
+- Search by metadata.
+- Sort by name, date, size.
+- Local document indexing (optional).
+- File management shortcuts.
+- Document preview.
+- Folder navigation.
+- Import from external storage.
+
+---
+
+# 18\. Accessibility &amp; Localization
+
+- Screen reader support.
+- Keyboard navigation.
+- Accessible buttons.
+- Accessible toolbar.
+- Accessible page navigation.
+- High contrast.
+- Adjustable font size.
+- Focus indicators.
+- Color contrast.
+- Touch accessibility.
+- Tablet accessibility.
+- English localization.
+- Nepali localization.
+- Unicode support.
+- RTL support (advanced).
+- Localization-ready architecture.
+
+---
+
+# 19\. Testing &amp; Quality Assurance
+
+## Required testing
+
+- PDF opening.
+- PDF rendering.
+- Password-protected PDF.
+- Corrupted PDF.
+- Large PDF.
+- 1000+ pages.
+- Scanned PDF.
+- OCR.
+- Nepali PDF.
+- English PDF.
+- Mixed-language PDF.
+- PDF with tables.
+- PDF with images.
+- PDF with embedded fonts.
+- PDF with annotations.
+- PDF with forms.
+- PDF with signatures.
+- PDF with encryption.
+- PDF with links.
+- PDF with attachments.
+- PDF with unusual page sizes.
+- Multi-document workflow.
+- Merge.
+- Split.
+- Extract.
+- Compression.
+- Conversion.
+- Redaction.
+- Autosave.
+- Undo/Redo.
+- Crash recovery.
+- Print.
+- External file opening.
+- Drag &amp; Drop.
+- Android sharing.
+- Android storage permissions.
+
+## Platform testing
+
+| Platform | Test |
+|--------|--------|
+| Windows | Installer, rendering, editing, printing, file associations |
+| Linux | App packaging, dependencies, rendering, file associations |
+| macOS | Permissions, rendering, signing, native integration |
+| Android | Storage, sharing, touch, lifecycle, low-memory behavior |
+
+## Release requirements
+
+- Installer for Windows.
+- AppImage (Linux).
+- Flatpak (Linux, optional).
+- Debian package (Linux).
+- macOS DMG.
+- Android APK.
+- Android AAB.
+- Version management.
+- Update mechanism.
+- Crash logging with consent.
+- Release notes.
+- Application diagnostics.
+- License compliance.
+- Dependency audit.
+- Security audit.
+
+---
+
+# 20\. Feature Prioritization – What to Build First
+
+एउटै चरणमा 100 features बनाउने प्रयास गर्दा app architecture कमजोर हुने सम्भावना हुन्छ। यसलाई चरणबद्ध रूपमा बनाउनु राम्रो हुन्छ।
+
+**Phase 1 — Core Professional Reader**
+
+- Open PDFs.
+- Multi-tab.
+- Fast rendering.
+- Zoom.
+- Page navigation.
+- Search.
+- Text selection.
+- Copy.
+- Bookmarks.
+- Thumbnails.
+- Dark mode.
+- Print.
+- Save.
+- Recent files.
+- Keyboard shortcuts.
+- Windows, Linux, macOS, Android compatibility foundation.
+  
+  ---
+  
+  **Phase 2 — Essential Editing**
+- Add text.
+- Edit text (where supported).
+- Add images.
+- Highlight.
+- Underline.
+- Strike-through.
+- Drawing.
+- Shapes.
+- Sticky notes.
+- Undo/Redo.
+- Annotation management.
+  
+  ---
+  
+  **Phase 3 — PDF Organization**
+- Merge.
+- Split.
+- Extract.
+- Delete.
+- Reorder.
+- Rotate.
+- Duplicate.
+- Crop.
+- Insert pages.
+- Page numbering.
+  
+  ---
+  
+  **Phase 4 — Advanced Tools**
+- OCR.
+- Compression.
+- Forms.
+- Signature.
+- Watermark.
+- Header/footer.
+- Metadata.
+- QR/barcode.
+- PDF conversion.
+- Redaction.
+  
+  ---
+  
+  **Phase 5 — Enterprise &amp; AI**
+- Certificate-based signatures.
+- Document comparison.
+- AI assistant.
+- AI summarization.
+- AI document Q&amp;A.
+- Batch processing.
+- Workspace.
+- Cloud sync (optional).
+- Enterprise policies (optional).
+
+---
+
+# 21\. Complete Development Instruction (Ready to Use)
+
+यो instruction तपाईं Codex, OpenCode, Claude Code, Antigravity वा कुनै professional coding agent मा प्रयोग गर्न सक्नुहुन्छ।
+
+# PROJECT: PROFESSIONAL CROSS-PLATFORM PDF READER & EDITOR
+
+## Project Vision
+
+Develop a professional, fast, secure, modern, cross-platform PDF Reader and Editor that works on Windows, Linux, macOS and Android.
+
+This application must be designed as a real production-grade PDF productivity suite, not a prototype, demo, mockup or UI-only project.
+
+The product must prioritize performance, document fidelity, reliability, offline functionality, accessibility, security and maintainable architecture.
+
+## 1. Platform Requirements
+
+Support:
+
+- Windows 10+ (64-bit, subject to engine compatibility)
+- Linux desktop (Ubuntu/Debian compatibility)
+- macOS
+- Android
+
+Use a unified Flutter-based architecture where technically appropriate, with platform-specific integrations when necessary.
+
+Do not assume Flutter alone provides complete PDF editing capabilities. Evaluate the underlying PDF engine and its rendering, editing, manipulation, licensing and platform support.
+
+## 2. Core Product Modules
+
+Create modular architecture for:
+
+- PDF Reader
+- PDF Editor
+- Annotation System
+- Page Organizer
+- PDF Search
+- Bookmark Manager
+- PDF Forms
+- Signature Manager
+- OCR
+- PDF Compression
+- PDF Conversion
+- Document Security
+- Redaction
+- Metadata
+- Document Comparison
+- File Management
+- Productivity Workspace
+- Optional AI Assistant
+
+## 3. Reader Requirements
+
+Implement:
+
+- Open PDFs
+- Multi-tab documents
+- Recent documents
+- Favorites
+- Bookmarks
+- Thumbnails
+- Table of contents
+- Search
+- Search result highlighting
+- Page navigation
+- Zoom
+- Fit page
+- Fit width
+- Rotation
+- Single page mode
+- Continuous mode
+- Facing pages
+- Fullscreen
+- Dark mode
+- Night mode
+- Sepia mode
+- Text selection
+- Copy text
+- Print
+- Open password-protected PDFs
+- Document properties
+- Restore reading position
+
+## 4. Editing Requirements
+
+Implement:
+
+- Add text
+- Edit existing text where engine capabilities allow
+- Text replacement
+- Delete text where technically supported
+- Insert images
+- Replace images
+- Move images
+- Resize images
+- Crop images
+- Rotate images
+- Drawing
+- Pencil
+- Pen
+- Highlighter
+- Underline
+- Strike-through
+- Squiggly underline
+- Shapes
+- Lines
+- Arrows
+- Sticky notes
+- Comments
+- Stamps
+- Signatures
+- Undo
+- Redo
+
+Clearly distinguish actual text editing from overlay editing and OCR-based reconstruction.
+
+## 5. Page Management
+
+Implement:
+
+- Merge PDFs
+- Split PDFs
+- Extract pages
+- Insert pages
+- Delete pages
+- Reorder pages
+- Rotate pages
+- Duplicate pages
+- Crop pages
+- Replace pages
+- Blank pages
+- Page numbering
+- Header and footer
+- Watermark
+- Page labels
+- Batch operations
+
+Support flexible page-range input:
+
+- 1-10
+- 1,3,5
+- 1-5,8,10-15
+- Odd pages
+- Even pages
+- All pages
+
+## 6. OCR
+
+Implement offline OCR wherever practical.
+
+Support:
+
+- English
+- Nepali
+- Hindi
+- Extensible language packs
+
+OCR features:
+
+- Scanned PDF recognition
+- Image recognition
+- Searchable PDF generation
+- Invisible text layers
+- Selected-page OCR
+- Full-document OCR
+- OCR progress
+- OCR cancellation
+- Language selection
+- Text extraction
+- Deskewing
+- Orientation detection
+- OCR preview
+
+## 7. Forms & Signatures
+
+Implement:
+
+- Form filling
+- Text fields
+- Checkboxes
+- Radio buttons
+- Dropdowns
+- Date fields
+- Signature fields
+- Form validation
+- Save forms
+- Reset forms
+- Draw signature
+- Type signature
+- Signature image
+- Reusable signature presets
+
+Evaluate certificate-based digital signing and signature validation separately.
+
+Never claim a drawn signature is a cryptographic digital signature.
+
+## 8. Security
+
+Implement:
+
+- Password protection
+- Document encryption
+- Permission inspection
+- Password removal where authorized
+- Metadata removal
+- Redaction
+- Document sanitization
+- Sensitive content removal
+- Embedded attachment inspection
+- Security warnings
+- Secure temporary-file management
+
+Redaction must permanently remove the selected content where supported. Do not implement fake redaction using black overlays.
+
+## 9. Conversion & Utilities
+
+Implement:
+
+- Image to PDF
+- PDF to image
+- PDF compression
+- PDF optimization
+- PDF to text
+- PDF to Word (if technically feasible)
+- PDF to Excel (if technically feasible)
+- PDF to PowerPoint (if technically feasible)
+- PDF to HTML
+- PDF to CSV
+- PDF to Markdown
+- Batch processing
+- QR code insertion
+- Barcode insertion
+
+Do not falsely claim perfect conversion fidelity.
+
+## 10. Advanced Features
+
+Implement:
+
+- Document comparison
+- Metadata editing
+- Attachments
+- Watermarks
+- Headers
+- Footers
+- Bates numbering
+- Document properties
+- Page size conversion
+- PDF inspection
+- Batch operations
+- Custom stamps
+- Custom signature presets
+- Custom shortcuts
+
+## 11. UI/UX
+
+Build a professional, modern, minimal and responsive interface.
+
+Desktop:
+
+- Sidebar
+- Toolbar
+- Tabbed document workspace
+- Page thumbnails
+- Bookmark panel
+- Search panel
+- Annotation panel
+- Properties panel
+- Status bar
+- Fullscreen
+- Multi-window where supported
+- Command palette where appropriate
+
+Android:
+
+- Mobile-native workflow
+- Bottom toolbar
+- Floating actions
+- Touch navigation
+- Pinch zoom
+- Double tap zoom
+- Page swipe
+- File picker
+- Android sharing
+- Recent files
+- Tablet-responsive interface
+- Accessibility
+
+Support:
+
+- Light theme
+- Dark theme
+- System theme
+- Keyboard shortcuts
+- Tooltips
+- Accessibility
+- Responsive layouts
+- Smooth animations
+- Resizable sidebars
+- Customizable toolbar
+
+## 12. Performance
+
+Performance is a top priority.
+
+Implement:
+
+- Progressive rendering
+- Visible-page-first rendering
+- Background rendering
+- Tile-based rendering
+- Thumbnail caching
+- Memory-aware cache management
+- Background OCR
+- Background compression
+- Background conversion
+- Efficient text indexing
+- Cancellation of unnecessary tasks
+- Efficient autosave
+- Crash recovery
+- Large-document support
+- Adaptive resource usage
+- Efficient rendering on low-memory devices
+
+Never render all pages simultaneously.
+
+Never block the main UI thread.
+
+Never require internet to open, read or perform basic editing on PDFs.
+
+## 13. Storage & Privacy
+
+Use local-first storage.
+
+Implement:
+
+- Local document handling
+- Recent files
+- Bookmarks
+- Settings
+- Local history
+- Cache management
+- Temporary-file cleanup
+- Crash recovery
+- Privacy controls
+
+Cloud sync and AI services must be optional.
+
+Do not upload user documents without explicit consent.
+
+## 14. Architecture
+
+Build a modular architecture.
+
+Separate:
+
+- UI
+- Document engine
+- Editing operations
+- Rendering
+- Storage
+- Search
+- OCR
+- Security
+- Conversion
+- Platform integrations
+- Settings
+- Localization
+- Tests
+
+Avoid unnecessary dependencies.
+
+Evaluate licenses of all PDF engines, OCR engines and third-party libraries.
+
+## 15. Testing
+
+Create tests for:
+
+- PDF rendering
+- Text extraction
+- Search
+- Page operations
+- Editing
+- OCR
+- Forms
+- Signatures
+- Compression
+- Conversion
+- Password protection
+- Redaction
+- Autosave
+- Crash recovery
+- Large documents
+- Multilingual PDFs
+- Nepali Unicode
+- Android lifecycle
+- Windows
+- Linux
+- macOS
+
+Use real test documents and reproducible test fixtures. Do not populate production UI with fake content.
+
+## 16. Development Process
+
+PHASE 1: AUDIT
+
+Before writing code:
+
+- Audit the existing repository.
+- Identify the current architecture.
+- Inspect dependencies.
+- Inspect platform compatibility.
+- Identify incomplete features.
+- Identify UI-only implementations.
+- Identify mock data.
+- Identify performance bottlenecks.
+- Identify security issues.
+- Identify license risks.
+- Identify technical limitations.
+- Identify existing functionality that must be preserved.
+
+Generate a detailed audit report.
+
+PHASE 2: ARCHITECTURE
+
+Design the architecture.
+
+Choose the PDF engine based on real capabilities, licensing, platform compatibility, performance and maintainability.
+
+Document technical decisions.
+
+PHASE 3: IMPLEMENTATION PLAN
+
+Create a prioritized roadmap.
+
+Separate core reader, editor, page management, OCR, conversion, security and advanced features.
+
+PHASE 4: IMPLEMENTATION
+
+Implement real functionality.
+
+Do not create dummy buttons.
+
+Do not create placeholder pages.
+
+Do not simulate operations.
+
+Do not claim features are complete without testing.
+
+PHASE 5: TESTING
+
+Run automated and platform-specific tests.
+
+Fix errors before moving to the next phase.
+
+PHASE 6: PERFORMANCE AUDIT
+
+Measure startup, rendering, memory, search, navigation and large-file performance.
+
+PHASE 7: RELEASE
+
+Prepare installers and packaging for Windows, Linux, macOS and Android.
+
+Prepare documentation, license compliance and release notes.
+
+## 17. Quality Standard
+
+The final application must feel like a professional PDF productivity product.
+
+Prioritize:
+
+- Speed
+- Stability
+- Security
+- Document fidelity
+- Offline functionality
+- Accessibility
+- Excellent UX
+- Low resource usage
+- Maintainability
+- Genuine working features
+
+Work systematically. Audit before implementation. Preserve working code. Do not fabricate test results. Do not mark incomplete features as complete.
+
+
+
+---
+
+# 22\. मेरो Final Recommendation
+
+**पहिलो release मा 100 features भन्दा 20 वटा flawless features बनाउनु बढी महत्त्वपूर्ण हुन्छ।**
+
+मेरो priority क्रम\:
+
+| Priority | Feature | Importance |
+|--------|--------|--------|
+| **P0** | Fast PDF reader | Critical |
+| **P0** | Search + thumbnails | Critical |
+| **P0** | Multi-tab | Critical |
+| **P0** | Annotation + highlight | Critical |
+| **P0** | Page management | Critical |
+| **P0** | Save + undo/redo | Critical |
+| **P1** | Text + image editing | High |
+| **P1** | Merge + split | High |
+| **P1** | Forms + signatures | High |
+| **P1** | Compression | High |
+| **P1** | OCR | High |
+| **P2** | Conversion | Advanced |
+| **P2** | Redaction + security | Advanced |
+| **P2** | Document comparison | Advanced |
+| **P3** | AI document assistant | Optional |
+| **P3** | Cloud synchronization | Optional |
+
+## Recommended product positioning
+
+**PRODUCT CONCEPT**
+
+# PDF Studio
+
+*Read. Edit. Organize. Sign. Secure.*
+
+---
+
+A fast, offline-first, cross-platform PDF productivity suite.
+
+**Fast**
+
+Progressive rendering and efficient memory use.
+
+**Private**
+
+Local-first, offline document processing.
+
+**Powerful**
+
+Editing, annotations, pages and tools.
+
+**Universal**
+
+Desktop and Android with a shared architecture.
+
+**म चाहिँ यस project मा Flutter + suitable PDF engine + offline OCR + SQLite + modular architecture बाट सुरु गर्ने recommendation दिन्छु।**
+
+पहिलो काम coding होइन—**existing repository audit, PDF engine comparison, licensing verification र architecture design** हो। त्यसपछि Phase 1 को reader लाई चारवटै platform मा स्थिर बनाएर editing विस्तार गर्नु सबैभन्दा सुरक्षित development strategy हो।
+
+यदि चाहनुहुन्छ भने, अर्को चरणमा यसको लागि **GitHub मा उपलब्ध PDF engines, open-source PDF editor repositories, OCR libraries र cross-platform PDF editing libraries को वास्तविक technical comparison सहित development stack** तयार गर्न सकिन्छ।
