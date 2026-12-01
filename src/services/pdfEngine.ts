@@ -688,6 +688,44 @@ export async function reorderPagesInPdf(
   return out.save();
 }
 
+export async function resizePagesInPdf(
+  bytes: Uint8Array,
+  oneBasedPages: number[],
+  sizeKey: StandardPageSizeKey
+): Promise<Uint8Array> {
+  const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const [targetW, targetH] = PAGE_SIZES[sizeKey];
+  const pageSet = new Set(oneBasedPages);
+  doc.getPages().forEach((page, idx) => {
+    if (!pageSet.has(idx + 1)) return;
+    const { width, height } = page.getSize();
+    const scaleX = targetW / width;
+    const scaleY = targetH / height;
+    const scale = Math.min(scaleX, scaleY);
+    page.setSize(targetW, targetH);
+    page.scaleContent(scale, scale);
+  });
+  return doc.save();
+}
+
+export async function cropPagesMarginInPdf(
+  bytes: Uint8Array,
+  oneBasedPages: number[],
+  marginPt: number
+): Promise<Uint8Array> {
+  const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const pageSet = new Set(oneBasedPages);
+  const safeMargin = Math.max(0, Math.min(180, marginPt));
+  doc.getPages().forEach((page, idx) => {
+    if (!pageSet.has(idx + 1)) return;
+    const { width, height } = page.getSize();
+    const newW = Math.max(120, width - safeMargin * 2);
+    const newH = Math.max(120, height - safeMargin * 2);
+    page.setCropBox(safeMargin, safeMargin, newW, newH);
+  });
+  return doc.save();
+}
+
 export interface WatermarkOptions {
   text: string;
   opacity: number; // 0.05 .. 0.8
@@ -1002,8 +1040,13 @@ export async function bakeDocumentForExport(
   const doc = await PDFDocument.load(withFormBytes, { ignoreEncryption: true });
   const fontSans = await doc.embedFont(StandardFonts.Helvetica);
   const fontSansBold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const fontSansItalic = await doc.embedFont(StandardFonts.HelveticaOblique);
+  const fontSansBoldItalic = await doc.embedFont(StandardFonts.HelveticaBoldOblique);
   const fontSerif = await doc.embedFont(StandardFonts.TimesRoman);
+  const fontSerifBold = await doc.embedFont(StandardFonts.TimesRomanBold);
+  const fontSerifItalic = await doc.embedFont(StandardFonts.TimesRomanItalic);
   const fontMono = await doc.embedFont(StandardFonts.Courier);
+  const fontMonoBold = await doc.embedFont(StandardFonts.CourierBold);
   const form = doc.getForm();
   const pages = doc.getPages();
 
@@ -1050,23 +1093,51 @@ export async function bakeDocumentForExport(
 
       const font =
         ann.fontFamily === 'serif'
-          ? fontSerif
+          ? ann.bold
+            ? fontSerifBold
+            : ann.italic
+              ? fontSerifItalic
+              : fontSerif
           : ann.fontFamily === 'mono'
-            ? fontMono
-            : ann.bold
-              ? fontSansBold
-              : fontSans;
+            ? ann.bold
+              ? fontMonoBold
+              : fontMono
+            : ann.bold && ann.italic
+              ? fontSansBoldItalic
+              : ann.bold
+                ? fontSansBold
+                : ann.italic
+                  ? fontSansItalic
+                  : fontSans;
 
       const lines = sanitizeWinAnsi(ann.text).split('\n');
+      const boxW = Math.max(w, 60);
       lines.forEach((line, idx) => {
+        const lineW = font.widthOfTextAtSize(line, size);
+        const alignedX =
+          ann.align === 'center'
+            ? x + Math.max(4, (boxW - lineW) / 2)
+            : ann.align === 'right'
+              ? x + Math.max(4, boxW - lineW - 4)
+              : x + 4;
         page.drawText(line, {
-          x: x + 4,
+          x: alignedX,
           y: height - ann.y * height - size - idx * (size * 1.3) - 2,
           size,
           font,
           color: rgb(r, g, b),
           opacity: ann.opacity,
+          rotate: ann.rotation ? degrees(ann.rotation) : undefined,
         });
+      });
+    } else if (ann.type === 'whiteout') {
+      page.drawRectangle({
+        x,
+        y: yBottom,
+        width: w,
+        height: h,
+        color: rgb(1, 1, 1),
+        opacity: ann.opacity ?? 1,
       });
     } else if (ann.type === 'highlight') {
       page.drawRectangle({

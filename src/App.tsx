@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { FilePlus, Upload } from 'lucide-react';
+import { FilePlus, Upload, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type {
   EditorTool,
   PdfAnnotation,
@@ -47,6 +47,8 @@ import {
   ShortcutsModal,
 } from './components/ModalDialogs';
 import { MobileNavBar } from './components/MobileNavBar';
+import { AiAssistantPanel } from './components/AiAssistantPanel';
+import { OfflineIndicator } from './components/PWAInstallButton';
 
 const DEFAULT_STAMPS: StampPreset[] = [
   { id: 'st-approved', label: 'APPROVED', color: '#15803D' },
@@ -219,6 +221,7 @@ export default function App() {
   const [customStampOpen, setCustomStampOpen] = React.useState(false);
   const [libraryOpen, setLibraryOpen] = React.useState(false);
   const [shortcutsOpen, setShortcutsOpen] = React.useState(false);
+  const [presentationOpen, setPresentationOpen] = React.useState(false);
   const [isExporting, setIsExporting] = React.useState(false);
   const [passwordError, setPasswordError] = React.useState<string | undefined>(undefined);
   const [toast, setToast] = React.useState<string | null>(null);
@@ -335,6 +338,11 @@ export default function App() {
   const activeSignature = React.useMemo(
     () => signatures.find((s) => s.id === activeSignatureId) ?? signatures[0] ?? null,
     [signatures, activeSignatureId]
+  );
+
+  const selectedAnnotation = React.useMemo(
+    () => activeTab?.annotations.find((a) => a.id === selectedAnnotationId) ?? null,
+    [activeTab, selectedAnnotationId]
   );
 
   const updateActiveTab = React.useCallback(
@@ -628,6 +636,10 @@ export default function App() {
       if (isInput) return;
 
       if (e.key === 'Escape') {
+        if (presentationOpen) {
+          setPresentationOpen(false);
+          return;
+        }
         setActiveTool('select');
         setSelectedAnnotationId(null);
       } else if ((e.key === 'Delete' || e.key === 'Backspace') && selectedAnnotationId) {
@@ -655,6 +667,7 @@ export default function App() {
       } else if (activeModule === 'edit') {
         const k = e.key.toLowerCase();
         if (k === 't') setActiveTool('text');
+        else if (k === 'w') setActiveTool('whiteout');
         else if (k === 'h') setActiveTool('highlight');
         else if (k === 'u') setActiveTool('underline');
         else if (k === 's') setActiveTool('strikethrough');
@@ -671,6 +684,7 @@ export default function App() {
     activeTab,
     activeModule,
     selectedAnnotationId,
+    presentationOpen,
     handleUndo,
     handleRedo,
     pushSnapshotAndMutate,
@@ -679,7 +693,7 @@ export default function App() {
 
   const handleSelectModule = (mod: StudioModule) => {
     setActiveModule(mod);
-    if (mod === 'read') setActiveTool('select');
+    if (mod === 'read' || mod === 'ai') setActiveTool('select');
     if (mod === 'protect' && protectSubView === 'redact') setActiveTool('redact');
     if (mod === 'forms') setActiveTool('select');
   };
@@ -688,6 +702,7 @@ export default function App() {
     activeModule === 'read' ||
     activeModule === 'edit' ||
     activeModule === 'forms' ||
+    activeModule === 'ai' ||
     (activeModule === 'protect' && protectSubView === 'redact');
 
   return (
@@ -786,6 +801,61 @@ export default function App() {
           onOpenCustomStamp={() => setCustomStampOpen(true)}
           onInsertImageClick={() => imageInputRef.current?.click()}
           onOpenQrModal={() => setQrModalOpen(true)}
+          onStartPresentation={() => setPresentationOpen(true)}
+          selectedAnnotation={selectedAnnotation}
+          onUpdateSelectedAnnotation={(patch) => {
+            if (!selectedAnnotationId) return;
+            updateActiveTab((t) => ({
+              ...t,
+              dirty: true,
+              annotations: t.annotations.map((a) =>
+                a.id === selectedAnnotationId ? { ...a, ...patch } : a
+              ),
+            }));
+          }}
+          onDuplicateSelectedAnnotation={() => {
+            if (!selectedAnnotation) return;
+            const copyId = `ann-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+            const copy: PdfAnnotation = {
+              ...selectedAnnotation,
+              id: copyId,
+              x: Math.min(0.88, selectedAnnotation.x + 0.03),
+              y: Math.min(0.9, selectedAnnotation.y + 0.03),
+              createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            };
+            pushSnapshotAndMutate((t) => ({
+              annotations: [...t.annotations, copy],
+            }));
+            setSelectedAnnotationId(copyId);
+            notify('Duplicated selected markup.');
+          }}
+          onDeleteSelectedAnnotation={() => {
+            if (!selectedAnnotationId) return;
+            pushSnapshotAndMutate((t) => ({
+              annotations: t.annotations.filter((a) => a.id !== selectedAnnotationId),
+            }));
+            setSelectedAnnotationId(null);
+            notify('Deleted selected markup.');
+          }}
+          onFindReplaceTextAnnotations={(findText, replaceText) => {
+            if (!activeTab || !findText) return 0;
+            let count = 0;
+            const updated = activeTab.annotations.map((a) => {
+              if ((a.type === 'text' || a.type === 'note') && a.text && a.text.includes(findText)) {
+                const nextText = a.text.split(findText).join(replaceText);
+                count += 1;
+                return { ...a, text: nextText };
+              }
+              return a;
+            });
+            if (count > 0) {
+              pushSnapshotAndMutate(() => ({ annotations: updated }));
+              notify(`Replaced "${findText}" in ${count} markup${count === 1 ? '' : 's'}.`);
+            } else {
+              notify(`No text markups matched "${findText}".`);
+            }
+            return count;
+          }}
         />
       )}
 
@@ -1059,8 +1129,89 @@ export default function App() {
                 onReplaceDocumentBytes={handleReplaceActiveBytes}
               />
             )}
+
+            {/* Module: AI Assistant Side Panel (alongside live PDF canvas) */}
+            {activeModule === 'ai' && <AiAssistantPanel docTab={activeTab} />}
           </>
         )}
+
+        {/* Presentation / Slideshow Mode Overlay */}
+        {presentationOpen && activeTab && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Presentation slideshow mode"
+            className="fixed inset-0 z-50 bg-slate-950 flex flex-col"
+          >
+            <div className="h-12 px-4 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between text-slate-200 text-xs shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="font-display font-semibold truncate">{activeTab.name}</span>
+                <span className="font-mono text-slate-400">
+                  Slide {activeTab.currentPage} / {activeTab.pageCount}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={activeTab.currentPage <= 1}
+                  onClick={() =>
+                    updateActiveTab((t) => ({ ...t, currentPage: Math.max(1, t.currentPage - 1) }))
+                  }
+                  className="h-8 px-2.5 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-35 flex items-center gap-1"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Prev</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={activeTab.currentPage >= activeTab.pageCount}
+                  onClick={() =>
+                    updateActiveTab((t) => ({
+                      ...t,
+                      currentPage: Math.min(t.pageCount, t.currentPage + 1),
+                    }))
+                  }
+                  className="h-8 px-2.5 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-35 flex items-center gap-1"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPresentationOpen(false)}
+                  className="h-8 px-3 rounded bg-[#C8322B] hover:bg-[#AD2822] text-white font-medium flex items-center gap-1"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>Exit (Esc)</span>
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 min-h-0 flex">
+              <PdfCanvasWorkspace
+                docTab={{ ...activeTab, zoom: Math.max(1.15, activeTab.zoom) }}
+                pdfProxy={activeProxy}
+                viewLayout="single"
+                readingSurface="normal"
+                activeTool="select"
+                toolColor={toolColor}
+                toolFontSize={toolFontSize}
+                activeStamp={activeStamp}
+                activeSignature={activeSignature}
+                selectedAnnotationId={null}
+                onSelectAnnotation={() => {}}
+                onAddAnnotation={() => {}}
+                onUpdateAnnotation={() => {}}
+                onDeleteAnnotation={() => {}}
+                onDropPdfFiles={handleOpenLocalFiles}
+                onCopyPageText={() => {}}
+                onAddBookmarkAtPage={() => {}}
+                onRotateView={() => {}}
+              />
+            </div>
+          </div>
+        )}
+
+        <OfflineIndicator />
 
         {/* Transient feedback toast */}
         {toast && (

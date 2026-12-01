@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import type { PdfDocumentTab } from '../types/pdf';
 import { formatBytes } from '../utils/pdfLogic';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface DocumentTabBarProps {
   tabs: PdfDocumentTab[];
@@ -125,10 +126,10 @@ export const DocumentTabBar: React.FC<DocumentTabBarProps> = ({
         </button>
       </div>
 
-      {/* Right inline unboxed document metadata */}
-      <div className="hidden lg:flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">
+      {/* Right inline unboxed document metadata & Android/PWA Install */}
+      <div className="flex items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">
         {activeTab && (
-          <div className="flex items-center gap-2 whitespace-nowrap">
+          <div className="hidden lg:flex items-center gap-2 whitespace-nowrap">
             <span>{activeTab.pageCount} {activeTab.pageCount === 1 ? 'page' : 'pages'}</span>
             <span aria-hidden="true">·</span>
             <span className="font-mono">{formatBytes(activeTab.sizeBytes)}</span>
@@ -140,12 +141,13 @@ export const DocumentTabBar: React.FC<DocumentTabBarProps> = ({
             )}
           </div>
         )}
+        <PWAInstallButton />
         <button
           type="button"
           onClick={onOpenShortcuts}
           aria-label="Keyboard shortcuts"
           title="Keyboard shortcuts"
-          className="p-1.5 rounded hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+          className="hidden sm:inline-flex p-1.5 rounded hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
         >
           <Keyboard className="w-3.5 h-3.5" />
         </button>

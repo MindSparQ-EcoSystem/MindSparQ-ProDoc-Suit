@@ -24,6 +24,7 @@ const MODULES: { id: StudioModule; label: string }[] = [
   { id: 'forms', label: 'Forms & Sign' },
   { id: 'convert', label: 'Convert' },
   { id: 'protect', label: 'Protect' },
+  { id: 'ai', label: 'AI Assistant' },
 ];
 
 export const TopBar: React.FC<TopBarProps> = ({

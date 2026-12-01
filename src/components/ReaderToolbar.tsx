@@ -30,9 +30,20 @@ import {
   Calendar,
   PenTool,
   ShieldAlert,
+  Eraser,
+  Presentation,
+  Bold,
+  Italic,
+  AlignLeft,
+  AlignCenter,
+  AlignRight,
+  CopyPlus,
+  Replace,
+  Trash2,
 } from 'lucide-react';
 import type {
   EditorTool,
+  PdfAnnotation,
   ReadingSurface,
   StampPreset,
   StudioModule,
@@ -74,6 +85,12 @@ interface ReaderToolbarProps {
   onOpenCustomStamp: () => void;
   onInsertImageClick: () => void;
   onOpenQrModal: () => void;
+  onStartPresentation: () => void;
+  selectedAnnotation: PdfAnnotation | null;
+  onUpdateSelectedAnnotation: (patch: Partial<PdfAnnotation>) => void;
+  onDuplicateSelectedAnnotation: () => void;
+  onDeleteSelectedAnnotation: () => void;
+  onFindReplaceTextAnnotations: (findText: string, replaceText: string) => number;
 }
 
 const TOOL_COLORS = ['#0F172A', '#C8322B', '#1D4ED8', '#15803D', '#D97706', '#FACC15'];
@@ -112,8 +129,17 @@ export const ReaderToolbar: React.FC<ReaderToolbarProps> = ({
   onOpenCustomStamp,
   onInsertImageClick,
   onOpenQrModal,
+  onStartPresentation,
+  selectedAnnotation,
+  onUpdateSelectedAnnotation,
+  onDuplicateSelectedAnnotation,
+  onDeleteSelectedAnnotation,
+  onFindReplaceTextAnnotations,
 }) => {
   const [pageInput, setPageInput] = React.useState(String(currentPage));
+  const [replaceOpen, setReplaceOpen] = React.useState(false);
+  const [findVal, setFindVal] = React.useState('');
+  const [replaceVal, setReplaceVal] = React.useState('');
 
   React.useEffect(() => {
     setPageInput(String(currentPage));
@@ -137,7 +163,8 @@ export const ReaderToolbar: React.FC<ReaderToolbarProps> = ({
     }`;
 
   return (
-    <div className="h-11 bg-white dark:bg-[#151A22] border-b border-slate-200 dark:border-slate-800 px-3 flex items-center justify-between gap-2.5 overflow-x-auto flex-nowrap shrink-0 z-20">
+    <div className="bg-white dark:bg-[#151A22] border-b border-slate-200 dark:border-slate-800 shrink-0 z-20">
+      <div className="h-11 px-3 flex items-center justify-between gap-2.5 overflow-x-auto flex-nowrap">
       {/* Left: Sidebar toggle + Page Navigation */}
       <div className="flex items-center gap-1.5 shrink-0">
         <button
@@ -272,6 +299,16 @@ export const ReaderToolbar: React.FC<ReaderToolbarProps> = ({
           </button>
           <button
             type="button"
+            onClick={onStartPresentation}
+            aria-label="Start presentation slideshow"
+            title="Presentation Slideshow Mode"
+            className={iconBtn(false)}
+          >
+            <Presentation className="w-4 h-4" />
+            <span className="hidden xl:inline">Present</span>
+          </button>
+          <button
+            type="button"
             onClick={onToggleFullscreen}
             aria-label="Toggle presentation fullscreen"
             title="Fullscreen (F11)"
@@ -343,11 +380,24 @@ export const ReaderToolbar: React.FC<ReaderToolbarProps> = ({
             <Stamp className="w-3.5 h-3.5" />
             <span>Stamp</span>
           </button>
+          <button type="button" onClick={() => onSelectTool('whiteout')} aria-label="Whiteout cover text tool" title="Whiteout / Cover Existing Text" className={iconBtn(activeTool === 'whiteout')}>
+            <Eraser className="w-3.5 h-3.5" />
+            <span className="hidden xl:inline">Whiteout</span>
+          </button>
           <button type="button" onClick={onInsertImageClick} aria-label="Insert image" title="Insert Image (PNG/JPG/WebP)" className={iconBtn(activeTool === 'image')}>
             <ImagePlus className="w-3.5 h-3.5" />
           </button>
           <button type="button" onClick={onOpenQrModal} aria-label="Insert QR code" title="Insert QR Code" className={iconBtn(activeTool === 'qr')}>
             <QrCode className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setReplaceOpen((v) => !v)}
+            aria-label="Find and replace text markups"
+            title="Find & Replace across text annotations"
+            className={iconBtn(replaceOpen)}
+          >
+            <Replace className="w-3.5 h-3.5" />
           </button>
 
           <div className="h-5 w-px bg-slate-200 dark:bg-slate-700 mx-0.5" aria-hidden="true" />
@@ -496,6 +546,206 @@ export const ReaderToolbar: React.FC<ReaderToolbarProps> = ({
           Fit Page
         </button>
       </div>
+      </div>
+
+      {/* Find & Replace Bar for Text Overlays */}
+      {activeModule === 'edit' && replaceOpen && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!findVal.trim()) return;
+            onFindReplaceTextAnnotations(findVal, replaceVal);
+          }}
+          className="px-4 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#11151C] flex flex-wrap items-center gap-2 text-xs"
+        >
+          <span className="font-medium text-slate-700 dark:text-slate-200">Find &amp; Replace Markups:</span>
+          <input
+            type="text"
+            value={findVal}
+            onChange={(e) => setFindVal(e.target.value)}
+            placeholder="Find text..."
+            aria-label="Find text in annotations"
+            className="h-7 w-40 px-2 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+          />
+          <input
+            type="text"
+            value={replaceVal}
+            onChange={(e) => setReplaceVal(e.target.value)}
+            placeholder="Replace with..."
+            aria-label="Replacement text"
+            className="h-7 w-40 px-2 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+          />
+          <button
+            type="submit"
+            disabled={!findVal.trim()}
+            className="h-7 px-3 rounded bg-[#C8322B] hover:bg-[#AD2822] disabled:opacity-45 text-white font-medium"
+          >
+            Replace All
+          </button>
+          <button
+            type="button"
+            onClick={() => setReplaceOpen(false)}
+            className="h-7 px-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+          >
+            Close
+          </button>
+        </form>
+      )}
+
+      {/* Selected Markup Style Inspector Bar */}
+      {activeModule === 'edit' && selectedAnnotation && (
+        <div className="px-4 py-1.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#11151C] flex items-center gap-2 overflow-x-auto flex-nowrap text-xs">
+          <span className="font-mono uppercase text-[10px] text-slate-500 dark:text-slate-400 shrink-0">
+            Selected {selectedAnnotation.type}:
+          </span>
+
+          {selectedAnnotation.type === 'text' && (
+            <>
+              <select
+                aria-label="Selected text font family"
+                value={selectedAnnotation.fontFamily ?? 'sans'}
+                onChange={(e) =>
+                  onUpdateSelectedAnnotation({
+                    fontFamily: e.target.value as 'sans' | 'serif' | 'mono',
+                  })
+                }
+                className="h-7 px-2 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs"
+              >
+                <option value="sans">Sans</option>
+                <option value="serif">Serif</option>
+                <option value="mono">Mono</option>
+              </select>
+
+              <select
+                aria-label="Selected text size"
+                value={selectedAnnotation.fontSize ?? 14}
+                onChange={(e) =>
+                  onUpdateSelectedAnnotation({ fontSize: Number(e.target.value) })
+                }
+                className="h-7 px-1.5 font-mono rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs"
+              >
+                {[10, 12, 14, 16, 18, 22, 28, 36].map((sz) => (
+                  <option key={sz} value={sz}>
+                    {sz}pt
+                  </option>
+                ))}
+              </select>
+
+              <button
+                type="button"
+                aria-label="Toggle bold"
+                aria-pressed={Boolean(selectedAnnotation.bold)}
+                onClick={() => onUpdateSelectedAnnotation({ bold: !selectedAnnotation.bold })}
+                className={`h-7 w-7 rounded flex items-center justify-center border ${
+                  selectedAnnotation.bold
+                    ? 'bg-[#C8322B] text-white border-[#C8322B]'
+                    : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'
+                }`}
+              >
+                <Bold className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                type="button"
+                aria-label="Toggle italic"
+                aria-pressed={Boolean(selectedAnnotation.italic)}
+                onClick={() => onUpdateSelectedAnnotation({ italic: !selectedAnnotation.italic })}
+                className={`h-7 w-7 rounded flex items-center justify-center border ${
+                  selectedAnnotation.italic
+                    ? 'bg-[#C8322B] text-white border-[#C8322B]'
+                    : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'
+                }`}
+              >
+                <Italic className="w-3.5 h-3.5" />
+              </button>
+
+              <div className="flex items-center border border-slate-300 dark:border-slate-700 rounded overflow-hidden">
+                {(
+                  [
+                    { id: 'left', icon: <AlignLeft className="w-3.5 h-3.5" /> },
+                    { id: 'center', icon: <AlignCenter className="w-3.5 h-3.5" /> },
+                    { id: 'right', icon: <AlignRight className="w-3.5 h-3.5" /> },
+                  ] as const
+                ).map((a) => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    aria-label={`Align ${a.id}`}
+                    onClick={() => onUpdateSelectedAnnotation({ align: a.id })}
+                    className={`h-7 w-7 flex items-center justify-center ${
+                      (selectedAnnotation.align ?? 'left') === a.id
+                        ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white'
+                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`}
+                  >
+                    {a.icon}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  onUpdateSelectedAnnotation({
+                    backgroundColor: selectedAnnotation.backgroundColor ? undefined : '#FFFFFF',
+                  })
+                }
+                className={`h-7 px-2 rounded border whitespace-nowrap ${
+                  selectedAnnotation.backgroundColor
+                    ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-900'
+                    : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'
+                }`}
+              >
+                White Fill
+              </button>
+            </>
+          )}
+
+          <label className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 whitespace-nowrap shrink-0">
+            <span>Opacity</span>
+            <input
+              type="range"
+              min="0.2"
+              max="1"
+              step="0.05"
+              value={selectedAnnotation.opacity ?? 1}
+              onChange={(e) => onUpdateSelectedAnnotation({ opacity: Number(e.target.value) })}
+              className="w-20 accent-[#C8322B]"
+            />
+          </label>
+
+          <button
+            type="button"
+            onClick={() =>
+              onUpdateSelectedAnnotation({
+                rotation: ((selectedAnnotation.rotation ?? 0) + 15) % 360,
+              })
+            }
+            className="h-7 px-2 rounded border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1 whitespace-nowrap shrink-0"
+          >
+            <RotateCw className="w-3 h-3" />
+            <span>Rotate</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onDuplicateSelectedAnnotation}
+            className="h-7 px-2 rounded border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1 whitespace-nowrap shrink-0"
+          >
+            <CopyPlus className="w-3 h-3" />
+            <span>Duplicate</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onDeleteSelectedAnnotation}
+            className="h-7 px-2 rounded border border-red-300 dark:border-red-900 text-red-700 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/30 flex items-center gap-1 whitespace-nowrap shrink-0"
+          >
+            <Trash2 className="w-3 h-3" />
+            <span>Delete</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 };

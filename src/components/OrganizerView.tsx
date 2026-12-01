@@ -11,6 +11,7 @@ import {
   Layers,
   Droplets,
   Hash,
+  Crop,
 } from 'lucide-react';
 import type { PdfDocumentTab } from '../types/pdf';
 import type { PdfProxy } from '../services/pdfRenderer';
@@ -18,12 +19,14 @@ import { parsePageRange, reorderArray } from '../utils/pdfLogic';
 import {
   applyHeaderFooterAndNumbering,
   applyWatermarkToPdf,
+  cropPagesMarginInPdf,
   deletePagesFromPdf,
   duplicatePageInPdf,
   extractPagesFromPdf,
   insertBlankPageInPdf,
   mergePdfBuffers,
   reorderPagesInPdf,
+  resizePagesInPdf,
   rotatePagesInPdf,
   type StandardPageSizeKey,
 } from '../services/pdfEngine';
@@ -204,8 +207,14 @@ export const OrganizerView: React.FC<OrganizerViewProps> = ({
   const [rangeInput, setRangeInput] = React.useState('all');
   const [rangeError, setRangeError] = React.useState<string | null>(null);
   const [blankSize, setBlankSize] = React.useState<StandardPageSizeKey>('A4');
-  const [activeToolPanel, setActiveToolPanel] = React.useState<'none' | 'watermark' | 'headers' | 'merge'>('none');
+  const [activeToolPanel, setActiveToolPanel] = React.useState<
+    'none' | 'watermark' | 'headers' | 'merge' | 'crop'
+  >('none');
   const [busy, setBusy] = React.useState(false);
+
+  // Resize & Crop form
+  const [resizeTarget, setResizeTarget] = React.useState<StandardPageSizeKey>('A4');
+  const [cropMarginPt, setCropMarginPt] = React.useState(24);
 
   // Watermark form
   const [wmText, setWmText] = React.useState('CONFIDENTIAL');
@@ -413,6 +422,19 @@ export const OrganizerView: React.FC<OrganizerViewProps> = ({
           >
             <Hash className="w-3.5 h-3.5" />
             <span>Header, Footer &amp; Bates</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveToolPanel(activeToolPanel === 'crop' ? 'none' : 'crop')}
+            className={`h-8 px-3 rounded-md border text-xs font-medium flex items-center gap-1.5 whitespace-nowrap ${
+              activeToolPanel === 'crop'
+                ? 'border-[#C8322B] bg-[#C8322B]/10 text-[#C8322B]'
+                : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+            }`}
+          >
+            <Crop className="w-3.5 h-3.5" />
+            <span>Resize &amp; Crop</span>
           </button>
         </div>
 
@@ -677,6 +699,80 @@ export const OrganizerView: React.FC<OrganizerViewProps> = ({
                 Apply to Selected
               </button>
             </form>
+          )}
+
+          {activeToolPanel === 'crop' && (
+            <div className="max-w-4xl flex flex-wrap items-end gap-6">
+              <div className="flex items-end gap-2">
+                <div>
+                  <label htmlFor="resize-page-size" className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
+                    Standardize Page Size
+                  </label>
+                  <select
+                    id="resize-page-size"
+                    value={resizeTarget}
+                    onChange={(e) => setResizeTarget(e.target.value as StandardPageSizeKey)}
+                    className="h-9 px-3 text-xs rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                  >
+                    <option value="A4">A4 (210 × 297 mm)</option>
+                    <option value="Letter">US Letter (8.5 × 11 in)</option>
+                    <option value="Legal">US Legal (8.5 × 14 in)</option>
+                    <option value="A3">A3 (297 × 420 mm)</option>
+                  </select>
+                </div>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => {
+                    const targets = selectedPages.length
+                      ? selectedPages
+                      : Array.from({ length: docTab.pageCount }, (_, i) => i + 1);
+                    runMutation(
+                      () => resizePagesInPdf(docTab.bytes, targets, resizeTarget),
+                      `Resized ${targets.length} page(s) to ${resizeTarget}.`
+                    );
+                    setActiveToolPanel('none');
+                  }}
+                  className="h-9 px-3.5 rounded-md bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-medium"
+                >
+                  Resize Selected
+                </button>
+              </div>
+
+              <div className="flex items-end gap-2">
+                <div>
+                  <label htmlFor="crop-margin-pt" className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1">
+                    Trim Margin (pt)
+                  </label>
+                  <input
+                    id="crop-margin-pt"
+                    type="number"
+                    min={4}
+                    max={140}
+                    value={cropMarginPt}
+                    onChange={(e) => setCropMarginPt(Math.max(0, Number(e.target.value)))}
+                    className="h-9 w-24 px-2.5 text-xs font-mono rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                  />
+                </div>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => {
+                    const targets = selectedPages.length
+                      ? selectedPages
+                      : Array.from({ length: docTab.pageCount }, (_, i) => i + 1);
+                    runMutation(
+                      () => cropPagesMarginInPdf(docTab.bytes, targets, cropMarginPt),
+                      `Trimmed ${cropMarginPt}pt margin on ${targets.length} page(s).`
+                    );
+                    setActiveToolPanel('none');
+                  }}
+                  className="h-9 px-3.5 rounded-md bg-[#C8322B] hover:bg-[#AD2822] text-white text-xs font-medium"
+                >
+                  Crop Margins
+                </button>
+              </div>
+            </div>
           )}
         </div>
       )}

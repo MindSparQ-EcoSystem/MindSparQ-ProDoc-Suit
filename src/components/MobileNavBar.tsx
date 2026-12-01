@@ -6,6 +6,7 @@ import {
   FileSignature,
   RefreshCw,
   Shield,
+  Sparkles,
 } from 'lucide-react';
 import type { StudioModule } from '../types/pdf';
 
@@ -19,8 +20,9 @@ const ITEMS: { id: StudioModule; label: string; icon: React.ReactNode }[] = [
   { id: 'edit', label: 'Edit', icon: <PenLine className="w-4 h-4" /> },
   { id: 'organize', label: 'Pages', icon: <LayoutGrid className="w-4 h-4" /> },
   { id: 'forms', label: 'Sign', icon: <FileSignature className="w-4 h-4" /> },
-  { id: 'convert', label: 'Convert', icon: <RefreshCw className="w-4 h-4" /> },
+  { id: 'convert', label: 'Export', icon: <RefreshCw className="w-4 h-4" /> },
   { id: 'protect', label: 'Protect', icon: <Shield className="w-4 h-4" /> },
+  { id: 'ai', label: 'AI', icon: <Sparkles className="w-4 h-4" /> },
 ];
 
 export const MobileNavBar: React.FC<MobileNavBarProps> = ({
@@ -30,7 +32,7 @@ export const MobileNavBar: React.FC<MobileNavBarProps> = ({
   return (
     <nav
       aria-label="Mobile module navigation"
-      className="md:hidden h-14 bg-white dark:bg-[#151A22] border-t border-slate-200 dark:border-slate-800 grid grid-cols-6 shrink-0 z-30"
+      className="md:hidden h-14 bg-white dark:bg-[#151A22] border-t border-slate-200 dark:border-slate-800 grid grid-cols-7 shrink-0 z-30"
     >
       {ITEMS.map((item) => {
         const active = activeModule === item.id;

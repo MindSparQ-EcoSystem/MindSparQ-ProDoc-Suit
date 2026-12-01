@@ -33,6 +33,11 @@ import {
   extractCsvFromPages,
   formatBytes,
 } from '../utils/pdfLogic';
+import {
+  exportPagesToDocxBlob,
+  exportPagesToJsonString,
+  exportPagesToXlsxBlob,
+} from '../services/exportFormats';
 
 interface ConvertOptimizeViewProps {
   docTab: PdfDocumentTab;
@@ -50,7 +55,10 @@ export const ConvertOptimizeView: React.FC<ConvertOptimizeViewProps> = ({
   const [section, setSection] = React.useState<'export' | 'create' | 'compress'>('export');
 
   // Export state
-  const [exportFormat, setExportFormat] = React.useState<'markdown' | 'txt' | 'html' | 'csv'>('markdown');
+  const [exportFormat, setExportFormat] = React.useState<
+    'docx' | 'xlsx' | 'markdown' | 'html' | 'txt' | 'csv' | 'json'
+  >('markdown');
+  const [exportingOffice, setExportingOffice] = React.useState(false);
   const [copiedText, setCopiedText] = React.useState(false);
   const [exportingImgs, setExportingImgs] = React.useState(false);
   const [imgFormat, setImgFormat] = React.useState<'image/png' | 'image/jpeg'>('image/png');
@@ -87,24 +95,83 @@ export const ConvertOptimizeView: React.FC<ConvertOptimizeViewProps> = ({
     if (exportFormat === 'csv') {
       return extractCsvFromPages(docTab.pageTexts);
     }
+    if (exportFormat === 'json') {
+      return exportPagesToJsonString(docTab.pageTexts, docTab.name, docTab.metadata);
+    }
+    if (exportFormat === 'docx') {
+      return (
+        `Microsoft Word (.docx) Export Outline — ${docTab.name}\n` +
+        `====================================================\n\n` +
+        docTab.pageTexts
+          .map((p) => `[Heading: Page ${p.page}]\n${p.text || '(No selectable text)'}`)
+          .join('\n\n--- Page Break ---\n\n')
+      );
+    }
+    if (exportFormat === 'xlsx') {
+      return (
+        `Microsoft Excel (.xlsx) Workbook Preview — ${docTab.pageCount} sheet(s)\n` +
+        `====================================================\n\n` +
+        extractCsvFromPages(docTab.pageTexts)
+      );
+    }
     return docTab.pageTexts
       .map((p) => `--- Page ${p.page} ---\n${p.text || '(No selectable text)'}`)
       .join('\n\n');
-  }, [docTab.pageTexts, docTab.name, exportFormat]);
+  }, [docTab.pageTexts, docTab.name, docTab.metadata, docTab.pageCount, exportFormat]);
 
-  const downloadTextFile = () => {
-    const extMap = { markdown: 'md', txt: 'txt', html: 'html', csv: 'csv' };
+  const downloadExportFile = async () => {
+    const baseName = docTab.name.replace(/\.pdf$/i, '');
+    if (exportFormat === 'docx') {
+      setExportingOffice(true);
+      try {
+        const blob = await exportPagesToDocxBlob(docTab.pageTexts, docTab.name);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${baseName}.docx`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } finally {
+        setExportingOffice(false);
+      }
+      return;
+    }
+
+    if (exportFormat === 'xlsx') {
+      setExportingOffice(true);
+      try {
+        const blob = await exportPagesToXlsxBlob(docTab.pageTexts, docTab.name);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${baseName}.xlsx`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } finally {
+        setExportingOffice(false);
+      }
+      return;
+    }
+
+    const extMap = {
+      markdown: 'md',
+      txt: 'txt',
+      html: 'html',
+      csv: 'csv',
+      json: 'json',
+    } as const;
     const mimeMap = {
       markdown: 'text/markdown',
       txt: 'text/plain',
       html: 'text/html',
       csv: 'text/csv',
-    };
+      json: 'application/json',
+    } as const;
     const blob = new Blob([exportPreview], { type: `${mimeMap[exportFormat]};charset=utf-8` });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${docTab.name.replace(/\.pdf$/i, '')}.${extMap[exportFormat]}`;
+    a.download = `${baseName}.${extMap[exportFormat]}`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -261,15 +328,18 @@ export const ConvertOptimizeView: React.FC<ConvertOptimizeViewProps> = ({
             <div className="space-y-4">
               <div className="bg-white dark:bg-[#151A22] border border-slate-200 dark:border-slate-800 rounded-lg p-5 space-y-3">
                 <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  Structured Text &amp; Data Export
+                  Document, Office &amp; Data Export
                 </h2>
                 <div className="space-y-1.5">
                   {(
                     [
+                      { id: 'docx', label: 'Word Document (.docx)', icon: <FileText className="w-4 h-4" /> },
+                      { id: 'xlsx', label: 'Excel Workbook (.xlsx)', icon: <FileSpreadsheet className="w-4 h-4" /> },
                       { id: 'markdown', label: 'Markdown (.md)', icon: <FileText className="w-4 h-4" /> },
-                      { id: 'txt', label: 'Plain Text (.txt)', icon: <FileText className="w-4 h-4" /> },
                       { id: 'html', label: 'Web HTML (.html)', icon: <FileCode className="w-4 h-4" /> },
+                      { id: 'txt', label: 'Plain Text (.txt)', icon: <FileText className="w-4 h-4" /> },
                       { id: 'csv', label: 'Table CSV (.csv)', icon: <FileSpreadsheet className="w-4 h-4" /> },
+                      { id: 'json', label: 'Structured JSON (.json)', icon: <FileCode className="w-4 h-4" /> },
                     ] as const
                   ).map((opt) => (
                     <button
@@ -339,11 +409,16 @@ export const ConvertOptimizeView: React.FC<ConvertOptimizeViewProps> = ({
                   </button>
                   <button
                     type="button"
-                    onClick={downloadTextFile}
-                    className="h-8 px-3 rounded-md bg-[#C8322B] hover:bg-[#AD2822] text-white text-xs font-medium flex items-center gap-1.5"
+                    disabled={exportingOffice}
+                    onClick={downloadExportFile}
+                    className="h-8 px-3 rounded-md bg-[#C8322B] hover:bg-[#AD2822] disabled:opacity-45 text-white text-xs font-medium flex items-center gap-1.5"
                   >
                     <Download className="w-3.5 h-3.5" />
-                    <span>Download .{exportFormat === 'markdown' ? 'md' : exportFormat}</span>
+                    <span>
+                      {exportingOffice
+                        ? 'Building...'
+                        : `Download .${exportFormat === 'markdown' ? 'md' : exportFormat}`}
+                    </span>
                   </button>
                 </div>
               </div>

@@ -302,7 +302,8 @@ const PageSheet: React.FC<PageSheetProps> = ({
       activeTool === 'ellipse' ||
       activeTool === 'line' ||
       activeTool === 'arrow' ||
-      activeTool === 'redact'
+      activeTool === 'redact' ||
+      activeTool === 'whiteout'
     ) {
       setDraftBox({ startX: pt.x, startY: pt.y, currX: pt.x, currY: pt.y });
     }
@@ -386,7 +387,9 @@ const PageSheet: React.FC<PageSheetProps> = ({
               ? '#FACC15'
               : activeTool === 'redact'
                 ? '#000000'
-                : toolColor,
+                : activeTool === 'whiteout'
+                  ? '#FFFFFF'
+                  : toolColor,
           opacity: activeTool === 'highlight' ? 0.35 : 1,
           strokeWidth: 2,
           author: 'Workspace User',
@@ -488,7 +491,9 @@ const PageSheet: React.FC<PageSheetProps> = ({
                   ? 'rgba(250, 204, 21, 0.3)'
                   : activeTool === 'redact'
                     ? 'rgba(15, 23, 42, 0.7)'
-                    : 'transparent',
+                    : activeTool === 'whiteout'
+                      ? 'rgba(255, 255, 255, 0.92)'
+                      : 'transparent',
             }}
           />
         )}
@@ -501,6 +506,7 @@ const PageSheet: React.FC<PageSheetProps> = ({
             top: `${ann.y * 100}%`,
             width: `${ann.width * 100}%`,
             height: `${ann.height * 100}%`,
+            transform: ann.rotation ? `rotate(${ann.rotation}deg)` : undefined,
           };
 
           const startDrag = (e: React.MouseEvent) => {
@@ -549,12 +555,30 @@ const PageSheet: React.FC<PageSheetProps> = ({
                   value={ann.text ?? ''}
                   onChange={(e) => onUpdateAnnotation(ann.id, { text: e.target.value })}
                   onFocus={() => onSelectAnnotation(ann.id)}
-                  className="w-full h-full bg-white/80 hover:bg-white/95 focus:bg-white border border-transparent hover:border-slate-300 focus:border-[#C8322B] rounded-xs px-1 py-0.5 resize-both focus:outline-none leading-snug"
+                  className="w-full h-full border border-transparent hover:border-slate-300 focus:border-[#C8322B] rounded-xs px-1 py-0.5 resize-both focus:outline-none leading-snug"
                   style={{
                     color: ann.color,
+                    backgroundColor: ann.backgroundColor ?? 'rgba(255,255,255,0.82)',
+                    opacity: ann.opacity ?? 1,
                     fontSize: `${Math.round((ann.fontSize ?? 14) * zoom)}px`,
                     fontWeight: ann.bold ? 700 : 500,
+                    fontStyle: ann.italic ? 'italic' : 'normal',
+                    textAlign: ann.align ?? 'left',
+                    fontFamily:
+                      ann.fontFamily === 'serif'
+                        ? 'Georgia, serif'
+                        : ann.fontFamily === 'mono'
+                          ? '"JetBrains Mono", monospace'
+                          : '"DM Sans", sans-serif',
                   }}
+                />
+              )}
+
+              {ann.type === 'whiteout' && (
+                <div
+                  className="w-full h-full bg-white border border-dashed border-slate-300 hover:border-[#C8322B] cursor-move"
+                  style={{ opacity: ann.opacity ?? 1 }}
+                  title="Whiteout cover area (opaque white on export)"
                 />
               )}
 

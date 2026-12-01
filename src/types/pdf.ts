@@ -1,4 +1,4 @@
-export type StudioModule = 'read' | 'edit' | 'organize' | 'forms' | 'convert' | 'protect';
+export type StudioModule = 'read' | 'edit' | 'organize' | 'forms' | 'convert' | 'protect' | 'ai';
 
 export type SidebarTab = 'pages' | 'search' | 'bookmarks' | 'comments' | 'properties';
 
@@ -23,6 +23,7 @@ export type EditorTool =
   | 'signature'
   | 'qr'
   | 'redact'
+  | 'whiteout'
   | 'form-text'
   | 'form-checkbox'
   | 'form-date';
@@ -67,6 +68,7 @@ export interface PdfAnnotation {
     | 'signature'
     | 'qr'
     | 'redact'
+    | 'whiteout'
     | 'form-field';
   page: number; // 1-indexed
   x: number; // normalized 0..1

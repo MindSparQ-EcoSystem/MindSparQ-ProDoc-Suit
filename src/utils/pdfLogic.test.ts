@@ -30,7 +30,10 @@ import {
   stripPdfMetadata,
   saveAcroFormValues,
   textToPdf,
+  resizePagesInPdf,
+  cropPagesMarginInPdf,
 } from '../services/pdfEngine';
+import { exportPagesToJsonString, exportPagesToXlsxBlob } from '../services/exportFormats';
 
 test('parsePageRange supports ranges, lists, odd/even, all, and rejects invalid inputs', () => {
   assert.deepEqual(parsePageRange('all', 5).pages, [1, 2, 3, 4, 5]);
@@ -179,4 +182,34 @@ test('pdfEngine creates, merges, splits, edits metadata, fills forms, watermarks
   // Text to PDF
   const generated = await textToPdf('# Policy Memo\nAll small business receipts must be archived.', 'Memo');
   assert.equal((await readPdfMetadata(generated)).pageCount, 1);
+
+  // Page resize (A4 -> Letter) & margin crop
+  const resized = await resizePagesInPdf(invBytes, [1], 'Letter');
+  const resizedMeta = await readPdfMetadata(resized);
+  assert.equal(resizedMeta.pageDimensions[0].width, 612);
+  assert.equal(resizedMeta.pageDimensions[0].height, 792);
+
+  const cropped = await cropPagesMarginInPdf(invBytes, [1, 2], 24);
+  assert.equal((await readPdfMetadata(cropped)).pageCount, 2);
+
+  // Structured JSON export
+  const jsonStr = exportPagesToJsonString(
+    [{ page: 1, text: 'Line 1\nLine 2', wordCount: 4, isLikelyScanned: false }],
+    'Invoice.pdf',
+    msaInfo.metadata
+  );
+  const parsed = JSON.parse(jsonStr);
+  assert.equal(parsed.document, 'Invoice.pdf');
+  assert.equal(parsed.pages[0].lines.length, 2);
+
+  // OOXML Excel (.xlsx) export
+  const xlsxBlob = await exportPagesToXlsxBlob(
+    [{ page: 1, text: 'Bookkeeping  Monthly  $1,600', wordCount: 3, isLikelyScanned: false }],
+    'Invoice.pdf'
+  );
+  const xlsxBytes = new Uint8Array(await xlsxBlob.arrayBuffer());
+  assert.ok(xlsxBytes.byteLength > 200);
+  // ZIP PK header
+  assert.equal(xlsxBytes[0], 0x50);
+  assert.equal(xlsxBytes[1], 0x4b);
 });
